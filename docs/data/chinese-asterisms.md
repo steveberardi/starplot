@@ -15,8 +15,8 @@ the starplot core.
 | `data/raw/chinese/index.zh_TW.json` | Traditional Chinese data (Stellarium `chinese` culture package) |
 | `data/raw/chinese/zh_CN/index.zh_CN.json` | Simplified Chinese data |
 
-![chinese_asterisms](.\preview\starchart_test_chinese.png)
-![chinese_asterisms_only](.\preview\starchart_test_chinese_only.png)
+![chinese_asterisms](./preview/starchart_test_chinese.png)
+![chinese_asterisms_only](./preview/starchart_test_chinese_only.png)
 
 ## Data size and compatibility
 
