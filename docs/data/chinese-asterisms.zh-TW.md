@@ -15,6 +15,9 @@ English version: [chinese-asterisms.md](chinese-asterisms.md)
 | `data/raw/chinese/index.zh_TW.json` | 繁中資料（Stellarium chinese 文化包） |
 | `data/raw/chinese/zh_CN/index.zh_CN.json` | 簡中資料 |
 
+![chinese_asterisms](.\preview\starchart_test_chinese.png)
+![chinese_asterisms_only](.\preview\starchart_test_chinese_only.png)
+
 ## 資料規模與相容性
 
 * **318 個星官**：連線以 HIP 星編號定義，端點共 1,403 顆 HIP 星，在 starplot 的
