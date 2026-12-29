@@ -31,7 +31,7 @@ def get_translations(filename):
 
         translations[language] = {}
 
-        with open(language_path / filename, "r") as langfile:
+        with open(language_path / filename, "r", encoding="utf-8") as langfile:
             reader = csv.reader(langfile)
             next(reader)
             for row in reader:
@@ -41,7 +41,9 @@ def get_translations(filename):
 
 
 def get_label_dict(language_code):
-    with open(TRANSLATIONS_PATH / language_code / "other_terms.csv", "r") as terms_file:
+    with open(
+        TRANSLATIONS_PATH / language_code / "other_terms.csv", "r", encoding="utf-8"
+    ) as terms_file:
         reader = csv.reader(terms_file)
         next(reader)
         return {english: translation for english, translation in reader}
