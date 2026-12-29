@@ -1,7 +1,5 @@
 import re
 
-import pytest
-
 from starplot.svg import symbols
 
 X, Y, SIZE = 50, 50, 20
@@ -186,22 +184,29 @@ class TestSymbols:
         # differ by floating-point noise across platforms (40.0 vs 40.00000000000001).
         match = re.fullmatch(r'<polygon points="(.*)" fill="red" />', out)
         assert match
-        points = [
-            tuple(map(float, pair.split(","))) for pair in match.group(1).split(" ")
+        coordinates = [float(v) for v in match.group(1).replace(",", " ").split(" ")]
+        expected = [
+            60.0,
+            40.0,
+            41.51063091594711,
+            51.19539779401368,
+            41.51063091594711,
+            51.19539779401368,
+            40.0,
+            54.842383439033284,
+            41.51063091594711,
+            58.48936908405289,
+            45.157616560966716,
+            60.0,
+            48.80460220598632,
+            58.48936908405289,
+            48.80460220598632,
+            58.48936908405289,
+            60.0,
+            40.0,
         ]
-        assert points == pytest.approx(
-            [
-                (60.0, 40.0),
-                (41.51063091594711, 51.19539779401368),
-                (41.51063091594711, 51.19539779401368),
-                (40.0, 54.842383439033284),
-                (41.51063091594711, 58.48936908405289),
-                (45.157616560966716, 60.0),
-                (48.80460220598632, 58.48936908405289),
-                (48.80460220598632, 58.48936908405289),
-                (60.0, 40.0),
-            ]
-        )
+        assert len(coordinates) == len(expected)
+        assert all(abs(a - b) < 1e-9 for a, b in zip(coordinates, expected))
 
     def test_satellite_renders_expected_svg(self):
         # GIVEN a satellite symbol
