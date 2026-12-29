@@ -1,3 +1,5 @@
+import re
+
 from starplot.svg import symbols
 
 X, Y, SIZE = 50, 50, 20
@@ -177,15 +179,34 @@ class TestSymbols:
         out = element.render()
 
         # THEN it's a single <polygon>: a tip, the two points where the tail
-        # meets the head circle, and the arc (5 points for steps=4) between them
-        assert out == (
-            '<polygon points="60.0,40.00000000000001 '
-            "41.51063091594711,51.19539779401368 41.51063091594711,51.19539779401368 "
-            "40.0,54.842383439033284 41.51063091594711,58.48936908405289 "
-            "45.157616560966716,60.0 48.80460220598632,58.48936908405289 "
-            "48.80460220598632,58.48936908405289 "
-            '60.0,40.00000000000001" fill="red" />'
-        )
+        # meets the head circle, and the arc (5 points for steps=4) between them.
+        # Coordinates are compared numerically because sin/cos of the arc angles
+        # differ by floating-point noise across platforms (40.0 vs 40.00000000000001).
+        match = re.fullmatch(r'<polygon points="(.*)" fill="red" />', out)
+        assert match
+        coordinates = [float(v) for v in match.group(1).replace(",", " ").split(" ")]
+        expected = [
+            60.0,
+            40.0,
+            41.51063091594711,
+            51.19539779401368,
+            41.51063091594711,
+            51.19539779401368,
+            40.0,
+            54.842383439033284,
+            41.51063091594711,
+            58.48936908405289,
+            45.157616560966716,
+            60.0,
+            48.80460220598632,
+            58.48936908405289,
+            48.80460220598632,
+            58.48936908405289,
+            60.0,
+            40.0,
+        ]
+        assert len(coordinates) == len(expected)
+        assert all(abs(a - b) < 1e-9 for a, b in zip(coordinates, expected))
 
     def test_satellite_renders_expected_svg(self):
         # GIVEN a satellite symbol

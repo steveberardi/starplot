@@ -17,7 +17,7 @@ def build():
         (language, language_name_column(language)) for language in translated.keys()
     ]
 
-    with open(RAW_PATH / "star_designations.csv", "r") as csvfile:
+    with open(RAW_PATH / "star_designations.csv", "r", encoding="utf-8") as csvfile:
         reader = csv.DictReader(csvfile)
 
         for row in reader:

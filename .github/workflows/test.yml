@@ -16,6 +16,9 @@ jobs:
     permissions:
       contents: 'read'
       id-token: 'write'
+    # step-level `if` cannot reference the secrets context directly
+    env:
+      GCP_CREDENTIALS: ${{ secrets.GCP_CREDENTIALS }}
     strategy:
       fail-fast: false
       matrix:
@@ -52,20 +55,21 @@ jobs:
       if: always()
       run: echo "SHORT_SHA=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
     - id: 'auth'
-      if: always()
+      # forks have no GCP secret; skip the archive upload steps when absent
+      if: always() && env.GCP_CREDENTIALS != ''
       uses: 'google-github-actions/auth@v3'
       with:
-        credentials_json: '${{ secrets.GCP_CREDENTIALS }}'
+        credentials_json: '${{ env.GCP_CREDENTIALS }}'
     - name: 'Set up Google Cloud SDK'
-      if: always()
+      if: always() && env.GCP_CREDENTIALS != ''
       uses: 'google-github-actions/setup-gcloud@v3'
       with:
         version: '>= 363.0.0'
     - name: 'Upload docs on failure'
-      if: always()
+      if: always() && env.GCP_CREDENTIALS != ''
       run: 'gsutil -m rsync -R -d site gs://archives.starplot.dev/test-runs/$SHORT_SHA/${{ matrix.python-version }}/docs/'
     - name: 'Upload hash check results on failure'
-      if: always()
+      if: always() && env.GCP_CREDENTIALS != ''
       run: |
         gsutil cp hash_checks/results.html gs://archives.starplot.dev/test-runs/$SHORT_SHA/${{ matrix.python-version }}/hash-checks/results.html
         gsutil -m rsync -r hash_checks/data gs://archives.starplot.dev/test-runs/$SHORT_SHA/${{ matrix.python-version }}/hash-checks/data/
